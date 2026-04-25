@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Problemas Urbanos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+        .registro {
+            border: 1px solid #ddd;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+
+        .registro img {
+            width: 200px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sistema Comunitário de Problemas Urbanos</h1>
+    <p>Bairro Mapele - Simões Filho</p>
+</header>
+
+<div class="container">
+    <h2>Registrar Problema</h2>
+
+    <label>Tipo de Problema:</label>
+    <select id="tipo">
+        <option>Buraco na via</option>
+        <option>Iluminação pública</option>
+        <option>Lixo acumulado</option>
+    </select>
+
+    <label>Descrição:</label>
+    <textarea id="descricao" placeholder="Descreva o problema..."></textarea>
+
+    <label>Foto do problema:</label>
+    <input type="file" id="foto" accept="image/*">
+
+    <button onclick="adicionarRegistro()">Adicionar Registro</button>
+</div>
+
+<div class="container">
+    <h2>Registros</h2>
+    <div id="lista"></div>
+
+    <!-- BOTÃO AGORA EMBAIXO DOS REGISTROS -->
+    <button onclick="enviarWhatsApp()">Enviar registros para Associação (WhatsApp)</button>
+</div>
+
+<script>
+function adicionarRegistro() {
+    let tipo = document.getElementById("tipo").value;
+    let descricao = document.getElementById("descricao").value;
+    let fotoInput = document.getElementById("foto");
+
+    if (descricao.trim() === "") {
+        alert("Digite uma descrição!");
+        return;
+    }
+
+    let lista = document.getElementById("lista");
+
+    let item = document.createElement("div");
+    item.classList.add("registro");
+
+    item.innerHTML = `<strong>${tipo}</strong><br>${descricao}`;
+
+    if (fotoInput.files.length > 0) {
+        let imagem = document.createElement("img");
+        imagem.src = URL.createObjectURL(fotoInput.files[0]);
+        item.appendChild(imagem);
+    }
+
+    lista.appendChild(item);
+
+    // Limpar campos
+    document.getElementById("descricao").value = "";
+    document.getElementById("foto").value = "";
+}
+
+function enviarWhatsApp() {
+    let registros = document.querySelectorAll(".registro");
+
+    if (registros.length === 0) {
+        alert("Nenhum registro para enviar!");
+        return;
+    }
+
+    let mensagem = "Problemas urbanos registrados:%0A%0A";
+
+    registros.forEach((registro, index) => {
+        mensagem += `Registro ${index + 1}:%0A`;
+        mensagem += registro.innerText + "%0A%0A";
+    });
+
+    let numero = "5571996270889"; // 🔥 COLOCA SEU NÚMERO AQUI
+
+    let url = `https://wa.me/${numero}?text=${mensagem}`;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
